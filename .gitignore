@@ -1,0 +1,11 @@
+# .gitignore for SWE2016 Algorithms
+
+# Environment
+.vscode/
+
+# Compiled binary
+*.exe
+
+# Text files
+input.txt
+output.txt
