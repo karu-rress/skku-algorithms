@@ -18,23 +18,19 @@
  *
  */
 
-// sequence P, Q: each contains n numbers
-// Pick two position in sequence Q and exchange them.
-// but at most one time (0 or 1 time)
-// make \Sum_{i=1}^{n} |P_i - Q_i| as small as possible.
-
-// input is read from "input.txt", like:
-// line 1: n (1 <= n <= 200,000)
-// line 2: n space-separated integers P_1 to P_n
-// line 3: n space-separated integers Q_1 to Q_n
-// NOTE -> (1 <= P_i, Q_i <= 10^9)
-
 #include <algorithm>
-#include <execution>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <numeric>
 #include <vector>
+
+#ifdef __cpp_lib_parallel_algorithm
+#include <execution>
+#define USE_PARALLEL 1
+#else
+#define USE_PARALLEL 0
+#endif
 
 using namespace std;
 
@@ -57,12 +53,11 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    // Step 1. Read input from input.txt
-    ifstream fin("input.txt");
-    int n; // number of elements in sequence P, Q
+    // Read input data
+    ifstream fin{"input.txt"};
+    int n;
     fin >> n;
 
-    /// @todo long long or int?
     vector<long long> P(n), Q(n);
     for (auto &p : P)
         fin >> p;
@@ -70,6 +65,7 @@ int main() {
         fin >> q;
     fin.close();
 
+    // Calculate the intervals where P[i] < Q[i] and P[i] > Q[i]
     vector<Interval> intervals;
     intervals.reserve(n);
     for (int i = 0; i < n; i++) {
@@ -79,22 +75,29 @@ int main() {
         else if (P[i] > Q[i]) {
             intervals.push_back({Q[i], P[i], Interval::GREATER});
         }
+        // If P[i] == Q[i], we can simply ignore it.
     }
     sort(begin(intervals), end(intervals));
 
-    long long max_right_less = -1LL;
-    long long max_right_greater = -1LL;
-    long long max_overlap = 0LL;
+    // max right value in less group
+    long long max_right_less{-1LL};
+    // max right value in greater group
+    long long max_right_greater{-1LL};
+    // max overlap between intervals
+    long long max_overlap{0LL};
 
     for (const auto &interval : intervals) {
-        if (interval.type == Interval::LESS) {
+        if (interval.type == Interval::LESS) { // P[i] < Q[i]
+            // If overlap exits
             if (max_right_greater > interval.left) {
+                // Update the overlap
                 auto overlap = min(interval.right, max_right_greater) - interval.left;
                 max_overlap = max(max_overlap, overlap);
             }
             max_right_less = max(max_right_less, interval.right);
         }
-        else if (interval.type == Interval::GREATER) {
+        else { // P[i] > Q[i]
+            // If overlap exits
             if (max_right_less > interval.left) {
                 auto overlap = min(interval.right, max_right_less) - interval.left;
                 max_overlap = max(max_overlap, overlap);
@@ -103,18 +106,18 @@ int main() {
         }
     }
 
-    auto mae = transform_reduce(
+    long long mae = transform_reduce(
+#if USE_PARALLEL
         execution::par_unseq,
+#endif
         begin(P), end(P), begin(Q),
-        0ULL, plus<>(), // Accumulate sum of...
-        [](auto p, auto q) { // |P_i - Q_i|
+        0LL, plus<>(), // Accumulate sum of...
+        [](long long p, long long q) { // |P_i - Q_i|
             return abs(p - q);
         });
-    long long min_sum = mae - 2 * max_overlap;
 
-    // Step 2. Write output to output.txt
-    ofstream fout("output.txt");
-    fout << min_sum << endl;
+    ofstream fout{"output.txt"};
+    fout << mae - 2 * max_overlap << endl;
     fout.close();
 
     return 0;
