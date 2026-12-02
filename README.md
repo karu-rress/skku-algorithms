@@ -1,29 +1,35 @@
 # [SKKU] Algorithms
 
-<table>
-  <tr>
-    <th colspan="4">알고리즘개론 과목 정보</th>
-  </tr>
-  <tr>
-    <td><b>개설대학</b></td><td>소프트웨어융합대학</td>
-    <td><b>개설학과</b></td><td>소프트웨어학과</td>
-  </tr>
-  <tr>
-    <td><b>학수번호</b></td><td>SWE2016</td>
-    <td><b>대상학년</b></td><td>2학년</td>
-  </tr>
-  <tr>
-    <td><b>이수구분</b></td><td>전공코어</td>
-    <td><b>국제어수업</b></td><td>Y</td>
-  </tr>
-  <tr>
-    <td><b>학점</b></td><td>3학점</td>
-    <td><b>시수</b></td><td>3시간</td>
-  </tr>
-    <th colspan="4">이수 내역</th>
-  </tr>
-  <tr>
-    <td><b>이수학기</b></td><td>3-1</td>
-    <td><b>취득평점</b></td><td>-</td>
-  </tr>
-</table>
+<!-- Overview -->
+This repository contains assignments for the **[SWE2016] Algorithms** course at Sungkyunkwan University in Fall 2026.
+
+<!-- ## Features : for project-based repository -->
+
+## Course Information
+
+| Field | Details |
+|---|---|
+| **Course Title** | **Algorithms**<br>알고리즘개론 |
+| **Institution** | Sungkyunkwan University |
+| **Department** | Dept. of Computer Science and Engineering |
+| **Semester** | Fall 2026 |
+| **Grade** | - |
+
+## Assignments
+
+| Assignment | Title | Description |
+|---|---|---|
+| [Assignment 1](./assignment-1/) | Homework #1 | Garden Water Supply, Sample Reassignment |
+| [Assignment 2](./assignment-2/) | Homework #2 | Minimum Value, Valid Sequence |
+| Assignment 3 | Homework #3 | (No programming assignment) |
+| [Assignment 4](./assignment-4/) | Homework #4 | Linear Ball Configuration, Module Deployment |
+| [Assignment 5](./assignment-5/) | Homework #5 | MSTs in a Graph, Road Construction |
+| Assignment 6 | Homework #6 | (No programming assignment) |
+
+<!--Each assignment directory contains its own source code and README with project-specific details and instructions.-->
+
+## Requirements
+- GCC, compatible with C++17 or later
+
+<!-- ## Usage -->
+<!-- for subject-based repo, use ### to designate a program -->
